@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: garage-app
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
