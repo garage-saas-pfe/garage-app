@@ -1,6 +1,20 @@
-body { margin: 0; font-family: system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
-header, nav, main, footer { padding: 1rem; }
-header { background: #1f2937; color: #fff; font-weight: 600; }
-nav { background: #e5e7eb; }
-main { flex: 1; }
-footer { font-size: .85rem; color: #6b7280; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; font-family: system-ui, sans-serif; color: #111827; background: #f3f4f6; }
+.menu { width: 15rem; display: flex; flex-direction: column; gap: .25rem; padding: 1.25rem .75rem; background: #fff; border-right: 1px solid #e5e7eb; }
+.marque { padding: 0 .75rem 1.25rem; font-weight: 700; color: #0b4fd8; }
+.menu a, .menu span { display: flex; justify-content: space-between; padding: .7rem .75rem; border-radius: 10px; text-decoration: none; color: #374151; }
+.menu span { color: #9ca3af; }
+.menu small { font-size: .7rem; }
+.menu a.actif { color: #fff; background: #0b5cff; }
+.contenu { flex: 1; display: flex; flex-direction: column; }
+header { display: flex; justify-content: flex-end; padding: .75rem 2rem; background: #fff; border-bottom: 1px solid #e5e7eb; }
+main { flex: 1; padding: 2rem; }
+footer { padding: 1rem 2rem; font-size: .85rem; color: #6b7280; }
+h1 { margin: 0; }
+.sous-titre { color: #6b7280; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.carte { padding: 1.25rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
+.carte h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.carte p { margin: 0; color: #6b7280; }
+.bouton { display: inline-block; padding: .6rem 1.1rem; font: inherit; font-weight: 600; color: #fff; background: #0b5cff; border: 0; border-radius: 10px; text-decoration: none; cursor: pointer; }
+@media (max-width: 700px) { body { flex-direction: column; } .menu { width: 100%; } .menu span { display: none; } }
