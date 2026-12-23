@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:fragment="page(titre, contenu)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${titre}">Garage</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/webjars/htmx.org/2.0.4/dist/htmx.min.js}" defer></script>
+</head>
+<body>
+    <header>Gestion de garage</header>
+    <nav><a th:href="@{/}">Accueil</a></nav>
+    <main th:replace="${contenu}"></main>
+    <footer>PFE, plateforme de gestion de garage</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Accueil</title></head>
+<body>
+<main>
+    <h1>Bienvenue</h1>
+    <button th:attr="hx-get=@{/accueil/heure}" hx-target="#resultat">Tester htmx</button>
+    <div id="resultat"></div>
+</main>
+</body>
+</html>
