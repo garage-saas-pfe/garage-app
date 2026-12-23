@@ -5,7 +5,15 @@
 <body>
 <main>
     <h1>Bienvenue</h1>
-    <button th:attr="hx-get=@{/accueil/heure}" hx-target="#resultat">Tester htmx</button>
+    <p class="sous-titre">Votre atelier, au même endroit.</p>
+
+    <section class="cartes">
+        <article class="carte"><h2>Clients et véhicules</h2><p>Fiches et historique des interventions.</p></article>
+        <article class="carte"><h2>Rendez-vous</h2><p>Planning de l’atelier.</p></article>
+        <article class="carte"><h2>Devis et factures</h2><p>Suivi des montants et des paiements.</p></article>
+    </section>
+
+    <button class="bouton" th:attr="hx-get=@{/accueil/heure}" hx-target="#resultat">Tester htmx</button>
     <div id="resultat"></div>
 </main>
 </body>

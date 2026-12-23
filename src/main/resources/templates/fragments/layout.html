@@ -8,9 +8,19 @@
     <script th:src="@{/webjars/htmx.org/2.0.4/dist/htmx.min.js}" defer></script>
 </head>
 <body>
-    <header>Gestion de garage</header>
-    <nav><a th:href="@{/}">Accueil</a></nav>
-    <main th:replace="${contenu}"></main>
-    <footer>PFE, plateforme de gestion de garage</footer>
+    <nav class="menu">
+        <div class="marque">Gestion de garage</div>
+        <a class="actif" th:href="@{/}">Accueil</a>
+        <span>Clients et véhicules <small>bientôt</small></span>
+        <span>Rendez-vous <small>bientôt</small></span>
+        <span>Réparations <small>bientôt</small></span>
+        <span>Devis et factures <small>bientôt</small></span>
+        <span>Stock <small>bientôt</small></span>
+    </nav>
+    <div class="contenu">
+        <header><a class="bouton" th:href="@{/connexion}">Se connecter</a></header>
+        <main th:replace="${contenu}"></main>
+        <footer>PFE, plateforme de gestion de garage</footer>
+    </div>
 </body>
 </html>
