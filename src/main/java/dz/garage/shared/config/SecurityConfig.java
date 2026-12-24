@@ -13,7 +13,7 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/accueil/**", "/css/**", "/webjars/**", "/error").permitAll()
+                .requestMatchers("/css/**", "/webjars/**", "/error").permitAll()
                 .anyRequest().authenticated());
         http.formLogin(form -> form
                 .loginPage("/connexion")
@@ -21,6 +21,14 @@ public class SecurityConfig {
                 .passwordParameter("motDePasse")
                 .defaultSuccessUrl("/", true)
                 .failureUrl("/connexion?erreur")
+                .permitAll());
+        // POST uniquement : la protection CSRF reste active (comportement par défaut).
+        http.logout(logout -> logout
+                .logoutUrl("/deconnexion")
+                .logoutSuccessUrl("/connexion?logout")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .deleteCookies("JSESSIONID")
                 .permitAll());
         return http.build();
     }
