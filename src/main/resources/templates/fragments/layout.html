@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:fragment="page(titre, contenu)">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="page(titre, contenu)">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +19,13 @@
         <span>Stock <small>bientôt</small></span>
     </nav>
     <div class="contenu">
-        <header><a class="bouton" th:href="@{/connexion}">Se connecter</a></header>
+        <header>
+            <!-- th:action ajoute automatiquement le jeton CSRF -->
+            <form sec:authorize="isAuthenticated()" th:action="@{/deconnexion}" method="post">
+                <button type="submit" class="bouton">Se déconnecter</button>
+            </form>
+            <a sec:authorize="!isAuthenticated()" class="bouton" th:href="@{/connexion}">Se connecter</a>
+        </header>
         <main th:replace="${contenu}"></main>
         <footer>PFE, plateforme de gestion de garage</footer>
     </div>

@@ -11,6 +11,7 @@ header { display: flex; justify-content: flex-end; padding: .75rem 2rem; backgro
 main { flex: 1; padding: 2rem; }
 footer { padding: 1rem 2rem; font-size: .85rem; color: #6b7280; }
 h1 { margin: 0; }
+header form { margin: 0; }
 .sous-titre { color: #6b7280; }
 .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .carte { padding: 1.25rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
